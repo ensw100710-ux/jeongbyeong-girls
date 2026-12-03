@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정병걸즈 취향표</title>
+<meta name="theme-color" content="#f6f2ee">
+<style>
+:root{--bg:#f6f2ee;--paper:#fffdfb;--ink:#342f2c;--muted:#918780;--line:#e9e1da;--accent:#9d8277;--good:#d9eadb;--maybe:#f7e7bd;--no:#f2d5d3;--shadow:0 12px 35px #5b453015}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-size:13px;letter-spacing:.16em;color:var(--muted);font-weight:800}
+.edit{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 14px;color:var(--muted);font-size:12px}
+.hero{text-align:center;padding:22px 10px 18px}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:800}
+h1{font-size:clamp(25px,5vw,38px);letter-spacing:-.06em;margin:9px 0 8px}
+.subtitle{font-size:13px;color:var(--muted);margin:0}
+.tabs{display:flex;justify-content:center;gap:8px;margin:18px 0 15px}
+.tab{border:1px solid var(--line);background:#fffaf6;color:#8c7b71;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700}
+.tab.active{background:#756157;color:white;border-color:#756157}
+.navline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 auto 12px;max-width:760px}
+.navbtn{width:38px;height:34px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--accent);font-size:18px}
+.page-label{font-size:12px;color:var(--muted);font-weight:700}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:0 auto 15px}
+.key{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fffdfb;border-radius:999px;padding:6px 10px;font-size:11px;color:#756b64}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.dot.good{background:var(--good)}.dot.maybe{background:var(--maybe)}.dot.no{background:var(--no)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
+.grid-scroll{overflow-x:auto;padding-bottom:3px}
+table{border-collapse:separate;border-spacing:4px;width:100%;min-width:590px;table-layout:fixed}
+th{font-size:11px;color:#83776f;font-weight:700;padding:5px 2px}
+th.corner{width:76px}
+th.member{height:58px}
+.member-name{display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column}
+.avatar{width:28px;height:28px;border-radius:50%;background:#e9ded6;color:#705e53;display:grid;place-items:center;font-size:10px;font-weight:900}
+.rowhead{width:76px;text-align:left;padding:4px}
+.rowhead .member-name{flex-direction:row;justify-content:flex-start;font-size:11px;gap:6px}
+.rowhead .avatar{flex:0 0 27px}
+td{padding:0}
+.cell{width:100%;height:55px;border:1px solid #eee7e1;border-radius:10px;background:#faf7f4;color:#a89b91;font-size:12px;font-weight:800;transition:.15s}
+.cell:hover{border-color:#b9a49a;transform:translateY(-1px)}
+.cell.good{background:var(--good);border-color:#c6dfca;color:#496d50}
+.cell.maybe{background:var(--maybe);border-color:#ead9a9;color:#80652b}
+.cell.no{background:var(--no);border-color:#e9c4c1;color:#9b5b57}
+.cell.diagonal{background:#f0ece8;color:#c5bbb3;cursor:not-allowed;border-style:dashed}
+.cell .mark{font-size:16px;display:block;line-height:1.1;margin-bottom:2px}
+.cell small{font-size:9px;font-weight:600}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px 2px 0;color:var(--muted);font-size:11px}
+.datebox{display:flex;align-items:center;gap:7px}
+.datebox input{width:120px;border:1px solid var(--line);border-radius:8px;background:white;padding:6px 8px;color:#766b63;font-size:11px}
+.actions{display:flex;justify-content:center;gap:9px;margin:18px 0 0;flex-wrap:wrap}
+.action{border:1px solid var(--line);background:#fffdfb;color:#76665d;border-radius:999px;padding:10px 17px;font-size:12px;font-weight:800}
+.action.primary{background:#756157;color:white;border-color:#756157}
+.note{text-align:center;font-size:11px;color:#a69b93;margin-top:15px;line-height:1.7}
+#capture{background:var(--bg);border-radius:20px;padding:8px}
+.modal{position:fixed;inset:0;background:#241c1880;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal.show{display:flex}.dialog{width:min(480px,100%);background:#fffdfb;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.dialog h2{font-size:19px;margin:0 0 8px}.dialog p{font-size:12px;color:var(--muted);line-height:1.6}
+.dialog textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;line-height:1.8}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+@media(max-width:600px){.wrap{padding:17px 10px 35px}.hero{padding-top:12px}.panel{padding:8px;border-radius:16px}.foot{align-items:flex-start;flex-direction:column}.cell{height:48px}.tabs{margin-top:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">정병걸즈 · TASTE CHART</div><button class="edit" id="editRoster">멤버 편집 ⚙</button></div>
+  <section id="capture">
+    <header class="hero">
+      <div class="eyebrow">MY PERSONAL TASTE</div>
+      <h1 id="mainTitle">정병걸즈 취향표</h1>
+      <p class="subtitle" id="subTitle">취향을 톡톡 눌러 나만의 조합표를 완성해 봐.</p>
+    </header>
+    <div class="tabs">
+      <button class="tab active" data-page="0">병페스 취향표</button>
+      <button class="tab" data-page="1">공수 취향표</button>
+    </div>
+    <div class="navline">
+      <button class="navbtn" id="prev" aria-label="이전 페이지">❮</button>
+      <span class="page-label" id="pageLabel">01 / 02</span>
+      <button class="navbtn" id="next" aria-label="다음 페이지">❯</button>
+    </div>
+    <div class="legend">
+      <span class="key"><i class="dot good"></i> 최애 조합</span>
+      <span class="key"><i class="dot maybe"></i> 호감</span>
+      <span class="key"><i class="dot no"></i> 취향 아님</span>
+      <span class="key">한 번 더 누르면 해제</span>
+    </div>
+    <div class="panel">
+      <div class="grid-scroll"><table id="chart" aria-label="멤버 조합 취향표"></table></div>
+      <div class="foot">
+        <span id="footText">가로 멤버 → / 세로 멤버 ↓</span>
+        <label class="datebox">날짜 표시 <input id="dateText" type="date"></label>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="action primary" id="save">⇩ 이미지 저장</button>
+      <button class="action" id="reset">↻ 초기화</button>
+    </div>
+  </section>
+  <p class="note">셀을 누르면 색상이 순서대로 바뀝니다. 멤버 이름은 직접 수정할 수 있어요.<br>개인 취향 기록용으로 자유롭게 사용해 주세요.</p>
+</div>
+
+<div class="modal" id="modal">
+  <div class="dialog">
+    <h2>멤버 이름 편집</h2>
+    <p>한 줄에 한 명씩 입력해 주세요. 기본은 6명이며, 2~10명까지 사용할 수 있어요. 멤버 순서도 여기서 바꿀 수 있습니다.</p>
+    <textarea id="rosterInput" spellcheck="false"></textarea>
+    <div class="dialog-actions"><button class="action" id="cancelEdit">취소</button><button class="action primary" id="applyEdit">적용하기</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const defaultMembers = ["봉봉","요루","리아","베리","이엔"];
+let members = [...defaultMembers];
+let currentPage = 0;
+let marks = [{},{}];
+const states = [
+  {key:"good", mark:"♥", label:"최애 조합"},
+  {key:"maybe", mark:"♡", label:"호감"},
+  {key:"no", mark:"×", label:"취향 아님"},
+  {key:"", mark:"", label:"해제"}
+];
+const chart = document.getElementById("chart");
+const pageNames = ["병페스 취향표","공수 취향표"];
+const initials = name => [...name.replace(/\s/g,"")].slice(0,2).join("");
+function pairKey(a,b){return a+"::"+b}
+function render(){
+  document.querySelectorAll(".tab").forEach((b,i)=>b.classList.toggle("active",i===currentPage));
+  document.getElementById("pageLabel").textContent = `0${currentPage+1} / 02`;
+  document.getElementById("mainTitle").textContent = pageNames[currentPage];
+  document.getElementById("subTitle").textContent = currentPage===0 ? "좋아하는 멤버 조합을 골라 나만의 취향표를 만들어 봐." : "조합의 방향까지 생각하며 취향을 기록해 봐.";
+  document.getElementById("footText").textContent = currentPage===0 ? "가로 멤버 → / 세로 멤버 ↓" : "왼쪽 멤버 × 위쪽 멤버의 조합";
+  let out="<thead><tr><th class='corner'>FROM<br>↓ / TO →</th>";
+  members.forEach(n=>out+=`<th class="member"><div class="member-name"><span class="avatar">${initials(n)}</span><span>${escapeHtml(n)}</span></div></th>`);
+  out+="</tr></thead><tbody>";
+  members.forEach((row,i)=>{
+    out+=`<tr><th class="rowhead"><div class="member-name"><span class="avatar">${initials(row)}</span><span>${escapeHtml(row)}</span></div></th>`;
+    members.forEach((col,j)=>{
+      if(i===j){out+=`<td><button class="cell diagonal" disabled>—</button></td>`;return;}
+      const key=pairKey(row,col), state=marks[currentPage][key]||"";
+      const s=states.find(x=>x.key===state);
+      const display=currentPage===0 ? `${escapeHtml(row)} × ${escapeHtml(col)}` : `${escapeHtml(row)} → ${escapeHtml(col)}`;
+      out+=`<td><button class="cell ${state}" data-key="${escapeAttr(key)}" title="${display}" aria-label="${display} ${s.label}">${s.mark?`<span class="mark">${s.mark}</span>`:""}<small>${s.label==="해제"?"선택":s.label}</small></button></td>`;
+    });
+    out+="</tr>";
+  });
+  out+="</tbody>";chart.innerHTML=out;
+  chart.querySelectorAll(".cell:not(:disabled)").forEach(btn=>btn.addEventListener("click",()=>{
+    const key=btn.dataset.key, old=marks[currentPage][key]||"", idx=states.findIndex(s=>s.key===old);
+    const next=states[(idx+1)%states.length].key;
+    if(next) marks[currentPage][key]=next; else delete marks[currentPage][key];
+    render();
+  }));
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function escapeAttr(s){return escapeHtml(s);}
+function go(n){currentPage=(n+2)%2;render();}
+document.getElementById("prev").onclick=()=>go(currentPage-1);
+document.getElementById("next").onclick=()=>go(currentPage+1);
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(Number(b.dataset.page)));
+document.getElementById("reset").onclick=()=>{
+  if(confirm("현재 취향표를 모두 초기화할까요?")){marks[currentPage]={};render();}
+};
+document.getElementById("dateText").value=new Date().toISOString().slice(0,10);
+document.getElementById("save").onclick=async()=>{
+  const button=document.getElementById("save");
+  if(!window.html2canvas){alert("이미지 저장 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.");return;}
+  button.disabled=true;button.textContent="이미지 만드는 중…";
+  try{
+    const target=document.getElementById("capture");
+    const canvas=await html2canvas(target,{backgroundColor:"#f6f2ee",scale:2,useCORS:true});
+    const a=document.createElement("a");
+    a.download=`${pageNames[currentPage]}_${new Date().toISOString().slice(0,10)}.png`;
+    a.href=canvas.toDataURL("image/png");a.click();
+  }catch(e){alert("이미지 저장에 실패했어요. 다시 시도해 주세요.");}
+  finally{button.disabled=false;button.textContent="⇩ 이미지 저장";}
+};
+const modal=document.getElementById("modal");
+document.getElementById("editRoster").onclick=()=>{document.getElementById("rosterInput").value=members.join("\n");modal.classList.add("show");};
+document.getElementById("cancelEdit").onclick=()=>modal.classList.remove("show");
+document.getElementById("applyEdit").onclick=()=>{
+  const list=document.getElementById("rosterInput").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  if(list.length<2||list.length>10){alert("멤버는 2명 이상 10명 이하로 입력해 주세요.");return;}
+  if(new Set(list).size!==list.length){alert("중복된 이름이 있어요. 이름을 확인해 주세요.");return;}
+  members=list;marks=[{},{}];modal.classList.remove("show");render();
+};
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show");});
+render();
+</script>
+</body>
+</html>
